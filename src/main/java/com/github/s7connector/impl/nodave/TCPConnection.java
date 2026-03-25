@@ -114,7 +114,7 @@ public final class TCPConnection extends S7Connection {
         int res = this.iface.read(this.msgIn, 0, 4);
         if (res == 4) {
             final int len = (0x100 * this.msgIn[2]) + this.msgIn[3];
-            res += this.iface.read(this.msgIn, 4, len);
+            res += this.iface.read(this.msgIn, 4, len-4);
         } else {
             return 0;
         }
